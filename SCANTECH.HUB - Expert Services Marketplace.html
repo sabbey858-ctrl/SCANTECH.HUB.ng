@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCANTECH.HUB - Expert Services Marketplace</title>
+
+    <!-- Add: faster font loading and slight theme color -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <!-- Progressive enhancement: theme-color improves UI on Chrome, Edge, Safari on Android -->
+    <!-- Unsupported browsers safely ignore this; no functional impact -->
+    <meta name="theme-color" content="#0066cc">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, sans-serif;
+            color: #1a1a1a;
+            line-height: 1.6;
+            background: #f8f9fa;
+        }
+
+        /* Navigation */
+        nav {
+            background: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 800;
+            color: #0066cc;
+        }
+
+        .logo-svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+
+        nav a:hover { color: #0066cc; }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 80px 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 16px;
+            font-weight: 900;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+        }
+
+        /* Role Selector */
+        .role-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 2rem;
+        }
+
+        .role-card {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .role-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+            border-color: #0066cc;
+        }
+
+        .role-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .role-card h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+
+        .role-card p {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .role-features {
+            text-align: left;
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            font-size: 13px;
+        }
+
+        .role-features li {
+            list-style: none;
+            padding: 6px 0;
+            color: #555;
+        }
+
+        .role-features li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,102,204,0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 60px 2rem;
+            background: #fff;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 40px;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .feature h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .feature p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Services Section */
+        .services {
+            background: #f8f9fa;
+            padding: 60px 2rem;
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+        }
+
+        .service-item {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .service-item:hover {
+            border-color: #0066cc;
+            box-shadow: 0 4px 12px rgba(0,102,204,0.15);
+        }
+
+        .service-item-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .service-item h4 {
+            margin: 10px 0;
+            font-size: 14px;
+            color: #1a1a1a;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: #fff;
+            padding: 80px 2rem;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 40px 2rem;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        footer p { margin: 8px 0; }
+
+        /* Responsive nav & utility styles (appended) */
+        .nav-left { display:flex; align-items:center; gap:12px; }
+        .nav-toggle {
+            display: none;
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+            padding: 8px;
+        }
+        .nav-toggle svg { width:28px; height:28px; color:#0066cc; }
+
+        @media (max-width: 900px) {
+            nav { padding: 0.75rem 1rem; }
+            nav ul {
+                position: absolute;
+                top: 64px;
+                right: 1rem;
+                background: #fff;
+                flex-direction: column;
+                gap: 0;
+                border-radius: 8px;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+                overflow: hidden;
+                transform-origin: top right;
+                display: none;
+            }
+            nav ul.show { display: flex; }
+            nav ul li { padding: 0.75rem 1.25rem; }
+            .nav-toggle { display: inline-flex; }
+            .logo-section { font-size: 20px; }
+        }
+
+        /* Make role buttons full width on small screens and keyboard focusable */
+        .role-card .btn { width: 100%; box-sizing: border-box; }
+        .role-card { min-height: 320px; display:flex; flex-direction:column; justify-content:space-between; }
+
+        /* Modal signup (simple, lightweight) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(10,10,10,0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1rem;
+        }
+        .modal-backdrop.show { display: flex; }
+        .modal {
+            background: #fff;
+            border-radius: 12px;
+            max-width: 480px;
+            width: 100%;
+            padding: 20px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+        }
+        .modal h3 { margin-bottom: 8px; font-size: 20px; color: #1a1a1a; }
+        .modal p { margin-bottom: 12px; color:#555; font-size:14px; }
+        .modal .field { margin-bottom: 10px; }
+        .modal label { display:block; font-size:13px; margin-bottom:6px; color:#333; }
+        .modal input, .modal select {
+            width:100%; padding:10px 12px; border-radius:8px; border:1px solid #ddd; font-size:14px;
+        }
+        .modal .actions { display:flex; gap:10px; justify-content:flex-end; margin-top:12px; }
+        .btn-ghost { background: transparent; border:1px solid #ddd; color:#333; padding:10px 14px; border-radius:8px; cursor:pointer; }
+        .btn-primary { padding:10px 18px; border-radius:8px; }
+
+        /* small helpers */
+        .container { max-width:1200px; margin:0 auto; padding: 0 1rem; }
+
+        /* Insert: additional CSS (add before the end of the existing <style> block) */
+        :root{
+	--glass-bg: rgba(255,255,255,0.12);
+	--accent: #0066cc;
+	--accent-2: #5a2ea6;
+	--glass-border: rgba(255,255,255,0.08);
+	--card-radius: 12px;
+}
+.search-bar {
+	display:flex;
+	gap:12px;
+	max-width:900px;
+	margin: 0 auto 18px auto;
+	align-items:center;
+}
+.search-bar input[type="search"]{
+	flex:1;
+	padding:12px 14px;
+	border-radius:10px;
+	border:1px solid #e6e9ee;
+	background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+	color:#111;
+	box-shadow: 0 6px 18px rgba(6,10,34,0.04);
+}
+.category-filter {
+	display:flex;
+	flex-wrap:wrap;
+	gap:8px;
+	margin: 0 auto 28px auto;
+	max-width:900px;
+	justify-content:center;
+}
+.pill {
+	padding:8px 12px;
+	border-radius:999px;
+	background: #f2f6fb;
+	color:#123;
+	font-size:13px;
+	cursor:pointer;
+	border:1px solid rgba(0,0,0,0.03);
+}
+.pill.active { background: linear-gradient(90deg,var(--accent),var(--accent-2)); color: #fff; box-shadow: 0 6px 20px rgba(90,46,166,0.14); }
+
+.services-directory {
+	max-width:1200px;
+	margin: 0 auto;
+	padding: 0 1rem 40px;
+}
+.service-results {
+	display:grid;
+	grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+	gap:18px;
+}
+.service-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(6px) saturate(120%);
+  backdrop-filter: blur(6px) saturate(120%);
+  border-radius: var(--card-radius);
+	padding:18px;
+	min-height:140px;
+	display:flex;
+	flex-direction:column;
+	justify-content:space-between;
+	transition: transform .22s ease, box-shadow .22s ease;
+}
+.service-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(10,10,40,0.12); }
+.service-title { font-weight:700; color:#0f1724; margin-bottom:6px; font-size:16px; }
+.service-meta { font-size:13px; color:#495057; margin-bottom:10px; display:flex; gap:8px; flex-wrap:wrap; }
+.badge-verified {
+	background: linear-gradient(90deg,#28a745,#15b97b);
+	color:#fff;
+	padding:4px 8px;
+	font-size:12px;
+	border-radius:999px;
+	display:inline-flex;
+	align-items:center;
+	gap:6px;
+	box-shadow: 0 6px 18px rgba(40,167,69,0.14);
+}
+.service-actions { display:flex; gap:8px; align-items:center; justify-content:flex-end; }
+
+/* Detail modal for service + verify flow */
+.detail-modal { position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:2500; padding:16px; background: rgba(12,16,25,0.45); }
+.detail-modal.show { display:flex; }
+.detail-sheet {
+	background:#fff;
+	max-width:720px;
+	width:100%;
+	border-radius:12px;
+	padding:20px;
+	box-shadow: 0 30px 80px rgba(6,10,34,0.28);
+}
+.detail-header { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:12px; }
+.detail-body { display:grid; grid-template-columns: 1fr 220px; gap:20px; align-items:start; }
+@media (max-width:820px) {
+	.detail-body { grid-template-columns: 1fr; }
+	.search-bar { padding:0 12px; }
+}
+
+/* Insert: onboarding, chat & estimator CSS (add inside existing <style> block) */
+.onboarding {
+  position: fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  background: linear-gradient(180deg, rgba(6,10,34,0.6), rgba(6,10,34,0.75));
+  z-index:3000; padding:20px;
+}
+.onboarding .sheet {
+  background:#fff; border-radius:12px; padding:20px; width:100%; max-width:760px; box-shadow:0 30px 80px rgba(0,0,0,0.5);
+}
+.onboarding h2{ margin-bottom:6px }
+.onboarding .row{ display:flex; gap:12px; flex-wrap:wrap; }
+.onboarding input, .onboarding select, .onboarding textarea { width:100%; padding:10px; border-radius:8px; border:1px solid #ddd; }
+.onboarding .actions { display:flex; gap:8px; justify-content:flex-end; margin-top:10px; }
+
+.chat-modal, .estimator-modal { position: fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:2800; padding:16px; background: rgba(12,16,25,0.45); }
+.chat-modal.show, .estimator-modal.show { display:flex; }
+.chat-sheet, .estimator-sheet { background:#fff; max-width:640px; width:100%; border-radius:12px; padding:16px; box-shadow:0 30px 80px rgba(6,10,34,0.28); }
+.chat-log { max-height:320px; overflow:auto; border-radius:8px; padding:8px; background:#f7f9fc; margin-bottom:8px; }
+.chat-input{ display:flex; gap:8px; }
+    .small-note{ font-size:13px; color:#666; margin-top:6px; }
+    #onboarding { display: none; }
+</style>
+</head>
+<body>
+  <div class="onboarding" id="onboarding" aria-hidden="true" style="display:none">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="onb-title">
+      <h2 id="onb-title">Welcome to SCANTECH.HUB</h2>
+      <p class="small-note">Sign up first to search, chat, book, rate and promote your business.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+        <!-- Login column -->
+        <div>
+          <h3 style="margin:6px 0">Login</h3>
+          <div class="row">
+            <input id="login-email" placeholder="Email" type="email" />
+            <input id="login-phone" placeholder="Phone (optional)" type="tel" />
+            <button class="btn btn-primary" onclick="handleLogin()">Login</button>
+            <button class="btn btn-ghost" onclick="showSignupForm()">New? Create account</button>
+          </div>
+        </div>
+
+        <!-- Signup column -->
+        <div id="signup-col">
+          <h3 style="margin:6px 0">Create account</h3>
+          <div class="row">
+            <select id="signup-role">
+              <option value="customer">Customer</option>
+              <option value="expert">Expert</option>
+            </select>
+            <input id="signup-name" placeholder="Full name" />
+            <input id="signup-email" placeholder="Email" type="email" />
+            <input id="signup-phone" placeholder="Phone" type="tel" />
+            <!-- Expert promotion fields (shown only for experts) -->
+            <input id="signup-business" placeholder="Business name (experts only)" style="display:none" />
+            <textarea id="signup-promo" placeholder="Promotion / short description (optional)" style="display:none"></textarea>
+
+            <div style="display:flex;gap:8px;align-items:center">
+              <input id="signup-promote" type="checkbox" style="width:auto" />
+              <label for="signup-promote" style="margin:0">Promote my business</label>
+            </div>
+
+            <div class="actions">
+              <button class="btn-ghost" onclick="clearOnboard()">Clear</button>
+              <button class="btn btn-primary" onclick="handleSignup()">Create account</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="small-note" style="margin-top:12px">You can still browse but actions like booking, chat, and rating require an account.</p>
+    </div>
+  </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-left">
+            <div class="logo-section" aria-label="SCANTECH.HUB logo">
+                <svg viewBox="0 0 100 100" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Outer circle (tech ring) -->
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#0066cc" stroke-width="3"></circle>
+                    <!-- Inner magnifying glass (diagnosis) -->
+                    <circle cx="50" cy="45" r="25" fill="none" stroke="#0066cc" stroke-width="2.5"></circle>
+                    <!-- Handle of magnifying glass -->
+                    <line x1="65" y1="60" x2="80" y2="75" stroke="#0066cc" stroke-width="2.5" stroke-linecap="round"></line>
+                    <!-- Checkmark (solve/innovate) -->
+                    <path d="M 35 50 L 45 60 L 62 35" fill="none" stroke="#28a745" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <!-- Tech dots (innovation) -->
+                    <circle cx="48" cy="30" r="2" fill="#0066cc"></circle>
+                    <circle cx="55" cy="28" r="2" fill="#0066cc"></circle>
+                    <circle cx="62" cy="32" r="2" fill="#0066cc"></circle>
+                </svg>
+                SCANTECH.HUB
+            </div>
+        </div>
+
+        <!-- Mobile toggle -->
+        <button class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+
+        <ul id="main-nav">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>See. Scan. Solve. Succeed.</h1>
+        <p>Connect with verified experts for all your service needs—technology, trades, and beyond.</p>
+    </section>
+
+    <!-- Role Selector -->
+    <section class="role-selector">
+        <!-- Customer Card -->
+        <div class="role-card" role="button" tabindex="0" onclick="selectRole('customer')" onkeypress="if(event.key === 'Enter') selectRole('customer')">
+            <div class="role-icon">👤</div>
+            <h2>I Need Services</h2>
+            <p>Find and book trusted experts to solve your problems, from tech repairs to home improvement.</p>
+            <ul class="role-features">
+                <li>Browse verified experts</li>
+                <li>Request services instantly</li>
+                <li>Real-time communication</li>
+                <li>Transparent pricing</li>
+                <li>Rate &amp; review</li>
+                <li>Secure payments</li>
+            </ul>
+            <button class="btn btn-primary" onclick="selectRole('customer')">Get Started as Customer</button>
+        </div>
+
+        <!-- Expert Card -->
+        <div class="role-card" role="button" tabindex="0" onclick="selectRole('expert')" onkeypress="if(event.key === 'Enter') selectRole('expert')">
+            <div class="role-icon">⚙️</div>
+            <h2>I'm an Expert</h2>
+            <p>Offer your skills and services to a growing network of customers. Grow your business with SCANTECH.</p>
+            <ul class="role-features">
+                <li>Create professional profile</li>
+                <li>Manage job requests</li>
+                <li>Get paid securely</li>
+                <li>Build reputation</li>
+                <li>Flexible scheduling</li>
+                <li>Zero commissions (intro)</li>
+            </ul>
+            <button class="btn btn-primary" onclick="selectRole('expert')">Become an Expert</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="how">
+        <h2>Why Choose SCANTECH.HUB?</h2>
+        <div class="feature-grid">
+            <div class="feature">
+                <div class="feature-icon">🔍</div>
+                <h3>See Problems Clearly</h3>
+                <p>Detailed diagnostics and transparent communication help experts understand exactly what you need.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">✅</div>
+                <h3>Verified Experts</h3>
+                <p>All professionals are vetted, rated, and reviewed by real customers you can trust.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💡</div>
+                <h3>Innovative Solutions</h3>
+                <p>Tech-elevated mindset experts solve problems creatively and efficiently.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💰</div>
+                <h3>Fair Pricing</h3>
+                <p>No hidden fees. Get quotes upfront and pay only for services rendered.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <h3>Always Connected</h3>
+                <p>Real-time chat, updates, and support throughout your service journey.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🛡️</div>
+                <h3>Safe &amp; Secure</h3>
+                <p>Secure payments, verified identities, and dispute resolution to protect both sides.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services" aria-labelledby="services-title">
+	<div class="services-container">
+		<h2 id="services-title">Service Directory — Find experts fast</h2>
+
+		<div class="search-bar" role="search" aria-label="Search services">
+			<input id="service-search" type="search" placeholder="Search services, skills or locations (e.g. 'phone repair', 'barber', 'electrician in Lagos')" />
+			<button class="btn btn-primary" id="clear-search" title="Clear search">Clear</button>
+		</div>
+
+		<div class="category-filter" id="category-filter" role="list">
+			<!-- category pills rendered by JS -->
+		</div>
+
+		<div class="services-directory">
+			<div id="service-count" style="text-align:center;margin-bottom:12px;color:#444;">Showing <strong id="count-num">0</strong> services</div>
+			<div class="service-results" id="service-results" aria-live="polite">
+				<!-- results rendered by JS -->
+			</div>
+		</div>
+	</div>
+</section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="faq">
+        <h2>Ready to Get Started?</h2>
+        <p>Join thousands of Nigerians who trust SCANTECH.HUB for expert services.</p>
+        <button class="btn btn-secondary" onclick="document.querySelector('.role-card').scrollIntoView({behavior: 'smooth'})">Choose Your Role</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 SCANTECH.HUB. All rights reserved.</p>
+        <p>Connecting experts with those who need them. See. Scan. Solve. Succeed.</p>
+    </footer>
+
+    <!-- Signup Modal (in-page) -->
+    <div class="modal-backdrop" id="signup-modal" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="signup-title">
+            <h3 id="signup-title">Create account</h3>
+            <p id="signup-desc">Join SCANTECH.HUB to request or offer services.</p>
+
+            <form id="signup-form">
+                <input type="hidden" id="role-input" name="role" value="">
+                <div class="field">
+                    <label for="name">Full name</label>
+                    <input id="name" name="name" type="text" required placeholder="Jane Doe">
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" required placeholder="you@example.com">
+                </div>
+                <div class="field">
+                    <label for="phone">Phone (optional)</label>
+                    <input id="phone" name="phone" type="tel" placeholder="+234 800 000 0000">
+                </div>
+
+                <div class="actions">
+                    <button type="button" class="btn-ghost" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create account</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Detail Modal (service details + verification flow) -->
+    <div class="detail-modal" id="detail-modal" aria-hidden="true">
+	<div class="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+		<div class="detail-header">
+			<div>
+				<h3 id="detail-title" style="margin:0;font-size:18px">Service title</h3>
+				<div id="detail-sub" style="font-size:13px;color:#555">Category • Location</div>
+			</div>
+			<button class="btn-ghost" onclick="closeDetail()">Close</button>
+		</div>
+
+		<div class="detail-body">
+			<div>
+				<p id="detail-desc">Full description of the service, experience, and offerings.</p>
+				<div style="margin-top:18px;">
+					<h4 style="margin:0 0 8px 0">What to expect</h4>
+					<ul id="detail-list" style="padding-left:18px;color:#555"></ul>
+				</div>
+			</div>
+			<aside style="background:#f7f9fc;padding:12px;border-radius:10px;">
+				<div style="margin-bottom:10px;">
+					<strong id="detail-expert-name">Expert Name</strong>
+					<div id="detail-rating" style="font-size:13px;color:#666">Rating: • jobs completed</div>
+				</div>
+
+				<div style="margin-bottom:10px;">
+					<span id="detail-verified" class="badge-verified" style="display:none">Verified</span>
+				</div>
+
+                <div style="display:flex;flex-direction:column;gap:8px;">
+					<button class="btn btn-primary" id="book-now" onclick="bookServiceFromDetail()">Book now</button>
+					<button class="btn btn-secondary" id="contact-expert" onclick="openChatFromDetail()">Contact</button>
+					<button class="btn-ghost" id="report-service" onclick="reportService()">Report</button>
+				</div>
+			</aside>
+		</div>
+	</div>
+</div>
+
+    <!-- Chat Modal -->
+    <div class="chat-modal" id="chat-modal" aria-hidden="true">
+      <div class="chat-sheet" role="dialog" aria-modal="true" aria-labelledby="chat-title">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 id="chat-title">Chat</h3>
+          <button class="btn-ghost" onclick="closeChat()">Close</button>
+        </div>
+        <div class="chat-log" id="chat-log"></div>
+        <div class="chat-input">
+          <input id="chat-msg" placeholder="Type message..." />
+          <button class="btn btn-primary" onclick="sendChat()">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Estimator Modal -->
+    <div class="estimator-modal" id="estimator-modal" aria-hidden="true">
+      <div class="estimator-sheet" role="dialog" aria-modal="true" aria-labelledby="est-title">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 id="est-title">Estimate Price</h3>
+          <button class="btn-ghost" onclick="closeEstimator()">Close</button>
+        </div>
+        <div style="margin-top:8px;">
+          <label>Complexity</label>
+          <select id="est-complexity"><option value="1">Low</option><option value="1.5">Medium</option><option value="2">High</option></select>
+          <label style="margin-top:8px">Travel (km)</label>
+          <input id="est-distance" type="number" placeholder="Distance in km" />
+          <label style="margin-top:8px">Preferred time (hrs)</label>
+          <input id="est-hours" type="number" placeholder="Estimated hours" />
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+            <button class="btn btn-ghost" onclick="closeEstimator()">Cancel</button>
+            <button class="btn btn-primary" onclick="calculateEstimate()">Calculate</button>
+          </div>
+          <div id="est-result" class="small-note" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Developer / Integration Panel (add at end of <body>) -->
+<section id="dev-integration" style="background:#0b1220;color:#e6eef8;padding:18px;border-top:1px solid rgba(255,255,255,0.04);font-family:monospace;font-size:13px;">
+  <h3 style="margin:0 0 8px 0;color:#cfe8ff">DEV: Backend Integration Notes (Option A)</h3>
+
+  <details style="color:#dbeeff">
+    <summary style="cursor:pointer;margin-bottom:8px">Overview — Node/Express/Postgres + Paystack/Twilio/Onfido + DigitalOcean</summary>
+    <div style="padding:8px 12px;color:#d0e9ff">
+      Quick steps:
+      <ol>
+        <li>Init repo (Node + Express). Use Prisma or migration SQL for Postgres.</li>
+        <li>Provision Postgres (DigitalOcean Managed DB), Redis (optional), and object storage (Spaces).</li>
+        <li>Configure env variables (see next).</li>
+        <li>Implement API routes: /auth, /services, /bookings, /payments, /webhooks, /verify</li>
+        <li>Implement KYC with Onfido: create applicant → upload document → poll result.</li>
+        <li>Use Twilio for OTP for phone verification and notifications.</li>
+        <li>Deploy with Docker to DigitalOcean App Platform; use GitHub Actions for CI.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details style="color:#dbeeff">
+    <summary style="cursor:pointer;margin-bottom:8px">Environment variables (example)</summary>
+    <pre style="background:#07101a;color:#bfe8ff;padding:8px;border-radius:6px;overflow:auto">
+# filepath: .env (example)
+PORT=4000
+DATABASE_URL=postgresql://user:pass@dbhost:5432/scantech
+JWT_SECRET=your_jwt_secret_here
+REDIS_URL=redis://:pass@redis-host:6379
+PAYSTACK_SECRET=sk_test_xxx
+TWILIO_SID=ACxxxxxxxx
+TWILIO_TOKEN=your_twilio_auth_token
+TWILIO_FROM=+234XXXXXXXXX
+ONFIDO_API_TOKEN=onfido_token_here
+DO_SPACES_KEY=spaces_key
+DO_SPACES_SECRET=spaces_secret
+DO_SPACES_REGION=nyc3
+DO_SPACES_NAME=scantech-assets
+</pre>
+  </details>
+
+  <details style="color:#dbeeff">
+    <summary style="cursor:pointer;margin-bottom:8px">Postgres schema (core tables)</summary>
+    <pre style="background:#07101a;color:#bfe8ff;padding:8px;border-radius:6px;overflow:auto">
+-- filepath: db/schema.sql (excerpt)
+CREATE TABLE users (
+  id BIGSERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT UNIQUE NOT NULL,
+  phone TEXT,
+  role TEXT NOT NULL CHECK (role IN ('customer','expert','admin')),
+  password_hash TEXT, -- store bcrypt/argon2 hash
+  verified BOOL DEFAULT FALSE, -- overall account verification
+  kyc_status TEXT, -- onfido status: pending/clear/rejected
+  business_name TEXT,
+  promo TEXT,
+  created_at TIMESTAMP DEFAULT now()
+);
+
+CREATE TABLE services (
+  id BIGSERIAL PRIMARY KEY,
+  expert_id BIGINT REFERENCES users(id) ON DELETE SET NULL,
+  title TEXT NOT NULL,
+  category TEXT,
+  subcategory TEXT,
+  description TEXT,
+  base_rate INTEGER,
+  location TEXT,
+  promoted BOOL DEFAULT FALSE,
+  verified BOOL DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT now()
+);
+
+CREATE TABLE bookings (
+  id BIGSERIAL PRIMARY KEY,
+  service_id BIGINT REFERENCES services(id),
+  customer_id BIGINT REFERENCES users(id),
+  status TEXT DEFAULT 'requested',
+  scheduled_at TIMESTAMP,
+  price INTEGER,
+  coords JSONB,
+  created_at TIMESTAMP DEFAULT now()
+);
+
+CREATE TABLE ratings (
+  id BIGSERIAL PRIMARY KEY,
+  service_id BIGINT REFERENCES services(id),
+  user_id BIGINT REFERENCES users(id),
+  score SMALLINT,
+  comment TEXT,
+  created_at TIMESTAMP DEFAULT now()
+);
+
+CREATE TABLE verifications (
+  id BIGSERIAL PRIMARY KEY,
+  user_id BIGINT REFERENCES users(id),
+  onfido_id TEXT,
+  status TEXT,
+  report JSONB,
+  created_at TIMESTAMP DEFAULT now()
+);
+</pre>
+  </details>
+
+  <details style="color:#dbeeff">
+    <summary style="cursor:pointer;margin-bottom:8px">Express server skeleton (index.js + routes)</summary>
+    <pre style="background:#07101a;color:#bfe8ff;padding:8px;border-radius:6px;overflow:auto">
+// filepath: server/index.js (skeleton)
+const express = require('express');
+const bodyParser = require('body-parser');
+const jwt = require('jsonwebtoken');
+const cors = require('cors');
+const helmet = require('helmet');
+const { Pool } = require('pg');
+const paystack = require('./integrations/paystack'); // separate module
+const twilio = require('./integrations/twilio');
+
+const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+
+const app = express();
+app.use(helmet());
+app.use(cors());
+app.use(bodyParser.json());
+
+// Auth (register / login)
+app.post('/api/auth/register', async (req, res) => {
+  // validate input, hash password (bcrypt), insert into users, return JWT
+});
+
+// Services
+app.get('/api/services', async (req,res)=>{
+  const q = await pool.query('SELECT * FROM services ORDER BY promoted DESC, created_at DESC LIMIT 200');
+  res.json(q.rows);
+});
+
+// Bookings
+app.post('/api/bookings', async (req,res)=>{ /* create booking, notify expert */ });
+
+// Payments (Paystack init + webhook)
+app.post('/api/payments/init', paystack.initPayment);
+app.post('/api/webhooks/paystack', paystack.webhookHandler); // verify signature
+
+// Onfido KYC routes
+app.post('/api/kyc/applicant', requireAuth, async (req,res)=>{ /* create onfido applicant, return id */ });
+
+app.listen(process.env.PORT||4000, ()=> console.log('Server ready'));
+</pre>
+  </details>
+
+  <details style="color:#dbeeff">
+    <summary style="cursor:pointer;margin-bottom:8px">Paystack webhook & init example</summary>
+    <pre style="background:#07101a;color:#bfe8ff;padding:8px;border-radius:6px;overflow:auto">
+// filepath: server/integrations/paystack.js
+const axios = require('axios');
+const crypto = require('crypto');
+
+exports.initPayment = async (req,res) => {
+  const {email, amount, reference} = req.body;
+  const resp = await axios.post('https://api.paystack.co/transaction/initialize', {
+    email, amount, reference
+  }, { headers:{ Authorization: `Bearer ${process.env.PAYSTACK_SECRET}` }});
+  return res.json(resp.data);
+};
+
+exports.webhookHandler = async (req,res) => {
+  const signature = req.headers['x-paystack-signature'];
+  const secret = process.env.PAYSTACK_SECRET;
+  const hash = crypto.createHmac('sha512', secret).update(JSON.stringify(req.body)).digest('hex');
+  if(signature !== hash) return res.status(400).send('invalid signature');
+  const event = req.body;
+  // handle event.event (charge.success, transaction.success)
+  res.status(200).send('ok');
+};
+</pre>
+  </details>
+
+  <details style="color:#dbeeff">
+    <summary style="cursor:pointer;margin-bottom:8px">Twilio OTP example</summary>
+    <pre style="background:#07101a;color:#bfe8ff;padding:8px;border-radius:6px;overflow:auto">
+// filepath: server/integrations/twilio.js
+const Twilio = require('twilio');
+const client = new Twilio(process.env.TWILIO_SID, process.env.TWILIO_TOKEN);
+
+exports.sendOtp = (to, code) => {
+  return client.messages.create({
+    body: `Your SCANTECH.HUB OTP: ${code}`,
+    from: process.env.TWILIO_FROM,
+    to
+  });
+};
+</pre>
+  </details>
+
+  <details style="color:#dbeeff">
+    <summary style="cursor:pointer;margin-bottom:8px">Onfido KYC flow (high level)</summary>
+    <pre style="background:#07101a;color:#bfe8ff;padding:8px;border-radius:6px;overflow:auto">
+1) Server creates Onfido applicant: POST /v3/applicants
+2) Client uploads document (or server proxied upload) to Onfido
+3) Start check for applicant, poll for report completion
+4) Save report JSON to verifications table and set users.kyc_status accordingly
+(Use server-side Onfido SDK or calls with ONFIDO_API_TOKEN)
+</pre>
+  </details>
+
+  <details style="color:#dbeeff">
+    <summary style="cursor:pointer;margin-bottom:8px">GitHub Actions + DigitalOcean (CI/CD)</summary>
+    <pre style="background:#07101a;color:#bfe8ff;padding:8px;border-radius:6px;overflow:auto">
+// filepath: .github/workflows/ci.yml (simplified)
+name: CI
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with: node-version: '18'
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+// deploy: use DigitalOcean App Platform or a DO Actions step to push Docker image.
+// Use DO API token stored in GitHub Secrets to trigger deployment.
+</pre>
+  </details>
+
+  <div style="margin-top:12px;color:#dbeeff">
+    Next steps I can generate for you on request (pick one):
+    <ul>
+      <li>Full Express project scaffold (package.json, index.js, routes, Dockerfile)</li>
+      <li>Prisma schema + migration scripts for Postgres</li>
+      <li>Complete Paystack + webhook implementation and tests</li>
+      <li>Onfido integration examples with file upload and status polling</li>
+      <li>GitHub Actions + DO App Platform deployment config</li>
+    </ul>
+  </div>
+</section>
+
+    <script>
+        // Configuration
+        const API_BASE_URL = 'http://localhost:4000/api';
+        let authToken = localStorage.getItem('authToken') || null;
+        let currentUser = null;
+
+        // Mobile nav toggle
+        (function() {
+            const toggle = document.querySelector('.nav-toggle');
+            const nav = document.getElementById('main-nav');
+            toggle.addEventListener('click', () => {
+                const expanded = toggle.getAttribute('aria-expanded') === 'true';
+                toggle.setAttribute('aria-expanded', String(!expanded));
+                nav.classList.toggle('show');
+            });
+
+            // Close nav on outside click (mobile)
+            document.addEventListener('click', (e) => {
+                if (!nav.contains(e.target) && !toggle.contains(e.target)) {
+                    nav.classList.remove('show');
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        })();
+
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // close mobile nav after click
+                    document.getElementById('main-nav').classList.remove('show');
+                    document.querySelector('.nav-toggle').setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+
+        // Modal logic and role-aware signup
+        const modal = document.getElementById('signup-modal');
+        const roleInput = document.getElementById('role-input');
+        const signupForm = document.getElementById('signup-form');
+        function openModal(role) {
+            roleInput.value = role;
+            document.getElementById('signup-title').textContent = role === 'expert' ? 'Create Expert account' : 'Create Customer account';
+            document.getElementById('signup-desc').textContent = role === 'expert'
+                ? 'Offer your skills to customers and grow your business.'
+                : 'Find verified experts and request services instantly.';
+            modal.classList.add('show');
+            modal.setAttribute('aria-hidden', 'false');
+            // focus first input
+            setTimeout(() => document.getElementById('name').focus(), 120);
+        }
+        function closeModal() {
+            modal.classList.remove('show');
+            modal.setAttribute('aria-hidden', 'true');
+            signupForm.reset();
+        }
+
+        // Replace old selectRole navigation with modal opener + localStorage
+        function selectRole(role) {
+            try { localStorage.setItem('userRole', role); } catch(e){}
+            openModal(role);
+        }
+
+        // Submit handler: this is a lightweight front-end demo — replace with real API call later
+        signupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                role: roleInput.value,
+                name: this.name.value.trim(),
+                email: this.email.value.trim(),
+                phone: this.phone.value.trim()
+            };
+            // Basic validation
+            if (!data.name || !data.email) {
+                alert('Please provide name and email.');
+                return;
+            }
+            // Demo behavior: show success message and close modal
+            alert(`Thanks ${data.name}! A confirmation was sent to ${data.email} (demo). Role: ${data.role}`);
+            closeModal();
+        });
+
+        // close modal on backdrop click or Escape
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        /* Sample categorized service data — extend or replace with a backend API */
+const servicesData = [];
+
+/* Get unique categories from data */
+const categories = ["All", ...new Set(servicesData.map(s => s.category))];
+
+/* Load services from backend on page load */
+async function loadServices(){
+  try {
+    const response = await fetch(`${API_BASE_URL}/services`);
+    const data = await response.json();
+    if(data.success && data.services){
+      servicesData.length = 0;
+      data.services.forEach(s => {
+        servicesData.push({
+          id: s.id,
+          title: s.title,
+          category: s.category,
+          sub: s.category,
+          location: s.location,
+          verified: s.verified,
+          expert: s.expert_id,
+          rating: 4.5,
+          jobs: 0,
+          tags: [s.category],
+          desc: s.description || 'Professional service',
+          baseRate: s.base_rate
+        });
+      });
+      renderServices(servicesData);
+    }
+  } catch(err){
+    console.error('Failed to load services:', err);
+  }
+}
+
+/* Render category pills */
+const catContainer = document.getElementById('category-filter');
+function renderCategories(){
+  const cats = ["All", ...new Set(servicesData.map(s => s.category))];
+  catContainer.innerHTML = '';
+  cats.forEach(cat=>{
+    const btn = document.createElement('button');
+    btn.className = 'pill' + (cat==="All" ? ' active':'');
+    btn.textContent = cat;
+    btn.setAttribute('data-cat',cat);
+    btn.addEventListener('click', ()=> {
+      document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    });
+    catContainer.appendChild(btn);
+  });
+}
+
+/* Render services */
+const resultsEl = document.getElementById('service-results');
+const countNum = document.getElementById('count-num');
+
+function renderServices(list){
+	resultsEl.innerHTML = '';
+	if(!list.length){
+		resultsEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#666;padding:20px">No services found. Try different keywords or categories.</div>';
+		countNum.textContent = 0;
+		return;
+	}
+	countNum.textContent = list.length;
+	list.forEach(s => {
+		const card = document.createElement('div');
+		card.className = 'service-card';
+		card.innerHTML = `
+			<div>
+				<div class="service-title">${escapeHtml(s.title)}</div>
+				<div class="service-meta"><span>${escapeHtml(s.sub)}</span> <span>•</span> <span>${escapeHtml(s.location)}</span></div>
+				<div style="color:#444;font-size:13px;margin-bottom:10px">${escapeHtml(s.desc)}</div>
+			</div>
+			<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px">
+				<div>
+					${s.verified ? '<span class="badge-verified">Verified</span>' : ''}
+				</div>
+				<div class="service-actions">
+					<button class="btn btn-secondary" onclick="viewDetail(${s.id})">Details</button>
+					<button class="btn btn-primary" onclick="bookService(${s.id})">Book</button>
+				</div>
+			</div>
+		`;
+		resultsEl.appendChild(card);
+	});
+}
+
+/* Simple escape for injected text (very small helper) */
+function escapeHtml(str){ return String(str).replace(/[&<>"']/g, s=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s])); }
+
+/* Filters: search + category */
+const searchInput = document.getElementById('service-search');
+const clearBtn = document.getElementById('clear-search');
+
+function applyFilters(){
+	const q = (searchInput.value||'').trim().toLowerCase();
+	const activeCat = document.querySelector('.pill.active')?.getAttribute('data-cat') || 'All';
+	let list = servicesData.slice();
+
+	if(activeCat !== 'All') list = list.filter(s=> s.category === activeCat);
+	if(q) {
+		list = list.filter(s => (s.title + ' ' + s.sub + ' ' + s.tags.join(' ') + ' ' + s.location + ' ' + s.expert).toLowerCase().includes(q));
+	}
+	renderServices(list);
+}
+
+        searchInput.addEventListener('input', ()=> applyFilters());
+        clearBtn.addEventListener('click', ()=> { searchInput.value=''; applyFilters(); });
+
+        /* Detail modal & booking placeholders */
+        const detailModal = document.getElementById('detail-modal');
+        let __detailServiceId = null;
+        
+        function viewDetail(id){
+	const s = servicesData.find(x=>x.id===id);
+	if(!s) return;
+	__detailServiceId = id;
+	document.getElementById('detail-title').textContent = s.title;
+	document.getElementById('detail-sub').textContent = `${s.category} • ${s.location} • ${s.expert}`;
+	document.getElementById('detail-desc').textContent = s.desc;
+	const listEl = document.getElementById('detail-list');
+	listEl.innerHTML = `<li>Estimated rate: ₦${(s.baseRate||2000).toLocaleString()}</li><li>Expected duration: varies</li><li>Requirements: bring ID/photo if required</li>
+	<li style="margin-top:8px"><button class="btn btn-primary" onclick="openEstimatorFor(${s.id})">Estimate price</button></li>
+	<li style="margin-top:6px"><button class="btn btn-secondary" onclick="openChatFor(${s.id})">Chat with expert</button></li>
+	<li style="margin-top:6px"><button class="btn btn-ghost" onclick="promptRate(${s.id})">Rate this service</button></li>`;
+	document.getElementById('detail-expert-name').textContent = s.expert;
+	document.getElementById('detail-rating').textContent = `Rating: ${s.rating} • ${s.jobs} jobs`;
+	document.getElementById('detail-verified').style.display = s.verified ? 'inline-flex' : 'none';
+	document.getElementById('detail-modal').classList.add('show');
+	document.getElementById('detail-modal').setAttribute('aria-hidden', 'false');
+        }
+
+        function closeDetail(){
+	document.getElementById('detail-modal').classList.remove('show');
+	document.getElementById('detail-modal').setAttribute('aria-hidden', 'true');
+	__detailServiceId = null;
+        }
+        
+        function bookService(id){
+	__detailServiceId = id;
+	openBooking(id);
+        }
+        
+        function bookServiceFromDetail(){
+	if(!__detailServiceId) return alert('No service selected');
+	openBooking(__detailServiceId);
+        }
+        
+        function openChatFromDetail(){
+	if(!__detailServiceId) return alert('No service selected');
+	openChatFor(__detailServiceId);
+        }
+        
+        function reportService(){
+	if(!__detailServiceId) return alert('No service selected');
+	alert('Report submitted (demo)');
+	closeDetail();
+        }
+
+        function promptRate(id){
+	requireAuthThen(user=>{
+		const score = parseInt(prompt('Rate 1-5 stars (demo):'),10);
+		if(!score || score<1 || score>5) return alert('Invalid rating');
+		submitRating(id, score);
+	});
+        }/* Enhance servicesData with baseRate/promoted if missing */
+servicesData.forEach(s=>{
+  if(s.baseRate === undefined) s.baseRate = s.baseRate || (s.category === 'Tech' ? 3500 : 2000);
+  s.promoted = !!s.promoted;
+});
+
+/* -- User & session storage helpers -- */
+function getUsers(){ return []; }
+function saveUsers(u){ }
+function getCurrentUser(){ return currentUser; }
+function setCurrentUser(u){ currentUser = u; updateAuthUI(); }
+
+/* show onboarding unless user logged in */
+const onboarding = document.getElementById('onboarding');
+function updateAuthUI(){
+  const user = currentUser;
+  if(user && authToken){
+    onboarding.style.display = 'none';
+    onboarding.setAttribute('aria-hidden','true');
+    document.body.dataset.scantechUser = user.email;
+  } else {
+    onboarding.style.display = 'flex';
+    onboarding.setAttribute('aria-hidden','false');
+  }
+}
+
+/* Initialize on page load */
+window.addEventListener('load', () => {
+  if(localStorage.getItem('authToken')){
+    authToken = localStorage.getItem('authToken');
+    // Fetch user profile from backend
+    fetch(`${API_BASE_URL}/users/profile`, {
+      headers: { 'Authorization': `Bearer ${authToken}` }
+    })
+    .then(res => res.json())
+    .then(data => {
+      if(data.success){
+        currentUser = data.user;
+        updateAuthUI();
+      } else {
+        localStorage.removeItem('authToken');
+        authToken = null;
+      }
+    })
+    .catch(err => console.error('Failed to fetch profile:', err));
+  }
+  loadServices();
+  renderCategories();
+  updateAuthUI();
+});
+
+/* Signup / Login handlers */
+document.getElementById('signup-role').addEventListener('change', function(){
+  const isExpert = this.value === 'expert';
+  document.getElementById('signup-business').style.display = isExpert ? 'block' : 'none';
+  document.getElementById('signup-promo').style.display = isExpert ? 'block' : 'none';
+});
+
+function handleSignup(){
+  const role = document.getElementById('signup-role').value;
+  const name = document.getElementById('signup-name').value.trim();
+  const email = document.getElementById('signup-email').value.trim().toLowerCase();
+  const phone = document.getElementById('signup-phone').value.trim();
+  const password = prompt('Create a password (min 6 characters):');
+  
+  if(!name || !email || !password){ alert('Name, email and password required'); return; }
+  if(password.length < 6){ alert('Password must be at least 6 characters'); return; }
+  
+  // Call backend API
+  fetch(`${API_BASE_URL}/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, email, phone, role, password })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.success){
+      authToken = data.token;
+      currentUser = data.user;
+      localStorage.setItem('authToken', authToken);
+      alert('Account created successfully!');
+      clearOnboard();
+      closeModal();
+      updateAuthUI();
+    } else {
+      alert('Error: ' + (data.error || 'Signup failed'));
+    }
+  })
+  .catch(err => alert('Error: ' + err.message));
+}
+
+function handleLogin(){
+  const email = (document.getElementById('login-email').value || '').trim().toLowerCase();
+  const password = prompt('Enter your password:');
+  
+  if(!email || !password){ alert('Enter email and password to login'); return; }
+  
+  // Call backend API
+  fetch(`${API_BASE_URL}/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.success){
+      authToken = data.token;
+      currentUser = data.user;
+      localStorage.setItem('authToken', authToken);
+      alert('Logged in as ' + data.user.name);
+      clearOnboard();
+      closeModal();
+      updateAuthUI();
+    } else {
+      alert('Error: ' + (data.error || 'Login failed'));
+    }
+  })
+  .catch(err => alert('Error: ' + err.message));
+}
+
+function clearOnboard(){
+  ['signup-name','signup-email','signup-phone','signup-business','signup-promo','login-email'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+}
+
+/* Ensure authentication before action */
+function requireAuth(continueFn){
+  const user = getCurrentUser();
+  if(!user){ onboarding.style.display='flex'; return; }
+  continueFn(user);
+}
+
+/* -- Ratings storage -- */
+function submitRating(serviceId, score){
+  const user = getCurrentUser();
+  if(!user){ alert('Please login first'); return; }
+  
+  // In production, send to backend
+  const key = 'scantech_ratings';
+  const map = JSON.parse(localStorage.getItem(key) || '{}');
+  map[serviceId] = map[serviceId] || [];
+  map[serviceId].push({score, by: user.email, at: new Date().toISOString()});
+  localStorage.setItem(key, JSON.stringify(map));
+  alert('Thanks for rating!');
+}
+
+/* Integrate ratings UI in detail modal (simple prompt) */
+document.getElementById('book-now')?.addEventListener?.('click', ()=> {
+  const svcId = window.__detailServiceId; if(!svcId) return;
+  requireAuth(user => openBooking(svcId));
+});
+
+/* -- Booking (local) -- */
+function openBooking(serviceId){
+  const user = getCurrentUser();
+  if(!user){ alert('Please login first'); return; }
+  
+  const date = prompt('Enter preferred date (YYYY-MM-DD):');
+  if(!date) return;
+  
+  // Call backend API
+  fetch(`${API_BASE_URL}/bookings`, {
+    method: 'POST',
+    headers: { 
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${authToken}`
+    },
+    body: JSON.stringify({ service_id: serviceId, scheduled_at: date })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.success){
+      alert('Booking created successfully! (ID: ' + data.booking.id + ')');
+    } else {
+      alert('Error: ' + (data.error || 'Booking failed'));
+    }
+  })
+  .catch(err => alert('Error: ' + err.message));
+}
+
+/* -- Chat (local) -- */
+let __chatContext = null;
+function openChatFor(serviceId){
+  const user = getCurrentUser();
+  if(!user){ alert('Please login first'); return; }
+  __chatContext = {serviceId, userEmail: user.email};
+  openChat();
+}
+function openChat(){
+  const modal = document.getElementById('chat-modal');
+  modal.classList.add('show');
+  modal.setAttribute('aria-hidden','false');
+  loadChatLog();
+}
+function closeChat(){ const modal = document.getElementById('chat-modal'); modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); }
+function chatKey(){ if(!__chatContext) return null; return `chat_${__chatContext.serviceId}_${__chatContext.userEmail}`; }
+function loadChatLog(){
+  const logEl = document.getElementById('chat-log'); logEl.innerHTML = '';
+  // In production, fetch from backend
+  const messages = JSON.parse(localStorage.getItem(chatKey()||'') || '[]');
+  messages.forEach(m=>{
+    const el = document.createElement('div');
+    el.style.marginBottom='6px';
+    el.innerHTML = `<div style="font-size:13px;color:#333"><strong>${escapeHtml(m.from)}</strong> <span style="color:#888;font-size:12px">${new Date(m.at).toLocaleString()}</span></div><div style="background:#fff;padding:8px;border-radius:8px;margin-top:4px;border:1px solid #eee">${escapeHtml(m.text)}</div>`;
+    logEl.appendChild(el);
+  });
+  logEl.scrollTop = logEl.scrollHeight;
+}
+function sendChat(){
+  const msg = document.getElementById('chat-msg').value.trim(); if(!msg) return;
+  const key = chatKey(); if(!key) return alert('No chat context');
+  const arr = JSON.parse(localStorage.getItem(key) || '[]');
+  const user = getCurrentUser();
+  arr.push({from: user.email, text: msg, at: new Date().toISOString()});
+  localStorage.setItem(key, JSON.stringify(arr));
+  document.getElementById('chat-msg').value = '';
+  loadChatLog();
+}
+
+/* -- Estimator -- */
+let __estServiceId = null;
+function openEstimatorFor(id){
+  __estServiceId = id;
+  document.getElementById('est-result').textContent = '';
+  document.getElementById('est-complexity').value = '1';
+  document.getElementById('est-distance').value = '';
+  document.getElementById('est-hours').value = '';
+  document.getElementById('estimator-modal').classList.add('show');
+  document.getElementById('estimator-modal').setAttribute('aria-hidden','false');
+}
+function closeEstimator(){ document.getElementById('estimator-modal').classList.remove('show'); document.getElementById('estimator-modal').setAttribute('aria-hidden','true'); }
+function calculateEstimate(){
+  const svc = servicesData.find(s=>s.id===__estServiceId);
+  if(!svc) return;
+  const complexity = parseFloat(document.getElementById('est-complexity').value)||1;
+  const dist = parseFloat(document.getElementById('est-distance').value)||0;
+  const hours = parseFloat(document.getElementById('est-hours').value)||1;
+  // formula: baseRate * complexity * hours + travel cost (10 per km)
+  const base = svc.baseRate || 2000;
+  const travel = dist * 50; // NGN per km placeholder
+  const price = Math.round((base * complexity * hours) + travel);
+  document.getElementById('est-result').textContent = `Estimate: ₦${price.toLocaleString()} (demo)`;
+}
+
+/* Utility: requireAuth wrapper for actions used elsewhere */
+function requireAuthThen(action){
+  const user = getCurrentUser();
+  if(!user){ onboarding.style.display='flex'; return; }
+  action(user);
+}
+    </script>
+</body>
+</html>
+
